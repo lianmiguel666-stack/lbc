@@ -493,7 +493,7 @@ section {
 .frame iframe {
   display: block;
   width: 100%;
-  height: calc(var(--r) * 100cqw + 200px);
+  height: calc(var(--r) * 100cqw + 218px);
   border: 0;
 }
 .reel h3 {
