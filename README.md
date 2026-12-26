@@ -6,7 +6,7 @@ https://lianmiguel666-stack.github.io/LBB-Brazilian-Beyblade-League-/
 
 ![Banner da LBC na Color Geek 9](banner/banner-lbc-color-geek-9.png)
 
-Página de links da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.instagram.com/lbcofc/), aviso do torneio na Color Geek 9 (17 e 18 de abril de 2027), vídeos, galeria de beys e os melhores decks de outubro.
+Página de links da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.instagram.com/lbcofc/), aviso do torneio na Color Geek 9 (17 e 18 de abril de 2027), vídeos e os melhores decks de outubro.
 
 **Site programado apenas com HTML, CSS e JavaScript.** Não precisa de instalação nem build. Para ver, abra `index.html` no navegador.
 
@@ -16,7 +16,6 @@ Página de links da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.inst
 - `style.css`: cores, layout e animações (CSS)
 - `script.js`: entrada com o logo, contagem de dias e efeitos da rolagem (JavaScript)
 - `logo.webp`, `arena.jpg`, `beys.jpg`: imagens do site
-- `bey1.webp` a `bey9.webp`: galeria de beys
 - `valkyrie`, `shark`, `wizard`, `wizard-amarelo`, `clock`, `tyranno`, `wolf` (`.webp`): beys dos decks
 - `banner/banner-lbc-color-geek-9.png`: banner com QR code para o Instagram
 - `banner/banner.html`: versão editável do banner (1920×1080)
