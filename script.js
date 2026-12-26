@@ -98,7 +98,7 @@
       p = Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight));
     bar.classList.toggle("on", y > 12);
     line.style.transform = `scaleX(${p})`;
-    tip.style.transform = `translateX(${p * innerWidth}px) rotate(${calm ? 0 : y * 0.35}deg)`;
+    tip.style.transform = `translateX(${20 + p * (innerWidth - 40)}px) rotate(${calm ? 0 : y * 0.35}deg)`;
   };
   addEventListener(
     "scroll",
