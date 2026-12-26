@@ -1,0 +1,25 @@
+# LBC, Liga de Beyblade Curitibana
+
+Página de links da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.instagram.com/lbcofc/), aviso do torneio na Color Geek 9 (17 e 18 de abril de 2027), vídeos e o deck campeão de outubro.
+
+Feita em HTML, CSS e JavaScript puros, sem instalação nem build. Para ver, abra `index.html` no navegador.
+
+## Arquivos
+
+- `index.html`: o site, com a tela de carregamento da bey girando
+- `logo.webp`, `arena.jpg`, `beys.jpg`: imagens do site
+- `valkyrie.webp`, `shark.webp`, `wizard.webp`: beys do deck campeão
+- `banner/banner-lbc-color-geek-9.png`: banner com QR code para o Instagram
+- `banner/banner.html`: versão editável do banner (1920×1080)
+
+## Publicar no GitHub Pages
+
+1. Abra **Settings > Pages** no repositório.
+2. Em **Source**, escolha **Deploy from a branch**.
+3. Selecione a branch `main` e a pasta `/ (root)`, depois salve.
+
+## O que trocar
+
+- **Links:** procure por `chat.whatsapp.com` e `instagram.com` em `index.html`.
+- **Data do torneio:** altere o texto na seção `torneio` e a data `Date.UTC(2027,3,17)` no fim do arquivo. O mês começa em 0, então 3 é abril.
+- **Cores:** ficam em `:root`, no começo do CSS.
