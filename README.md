@@ -8,7 +8,7 @@ https://lianmiguel666-stack.github.io/LBB-Brazilian-Beyblade-League-/
 
 Página de links da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.instagram.com/lbcofc/), aviso do torneio na Color Geek 9 (17 e 18 de abril de 2027), vídeos e o deck campeão de outubro.
 
-Feita em HTML, CSS e JavaScript puros, sem instalação nem build. Para ver, abra `index.html` no navegador.
+**Site programado apenas com HTML, CSS e JavaScript.** Não precisa de instalação nem build. Para ver, abra `index.html` no navegador.
 
 ## Arquivos
 
