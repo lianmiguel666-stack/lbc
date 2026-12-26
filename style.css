@@ -1,0 +1,677 @@
+/* ===== Cores e base ===== */
+/* Paleta do cartaz: azul-marinho, ciano elétrico, prata */
+:root {
+  color-scheme: dark;
+  --bg: #051430;
+  --blue: #3fd0f5;
+  --deep: #0d3b7a;
+  --ice: #e3f2fa;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ice);
+  font:
+    17px/1.5 Saira,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+.doors b,
+.date {
+  font-family: "Russo One", Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(30px, 6vw, 46px);
+  color: #fff;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.in {
+  width: min(100% - 32px, 960px);
+  margin-inline: auto;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Entrada com o logo da LBC ===== */
+#load {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-content: center;
+}
+#load::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #1565b8, #0b2f66 36%, #051430 74%);
+  animation: out 0.6s 7s forwards;
+}
+#load img {
+  position: relative;
+  display: block;
+  width: min(64vw, 46vh, 340px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 70px #3fd0f566;
+  animation:
+    turn 3.4s ease-in-out infinite,
+    out 0.6s 7s forwards;
+}
+#load.off {
+  pointer-events: none;
+}
+#load.off::before {
+  animation: out 0.9s ease forwards;
+}
+@keyframes turn {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #load {
+    display: none;
+  }
+}
+
+/* ===== Barra de rolagem e seções ===== */
+/* barra de rolagem com a bey na ponta */
+#bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#bar.on {
+  opacity: 1;
+}
+#bar i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1b78e6, #3fd0f5, #fff);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+#bar img {
+  position: absolute;
+  left: -20px;
+  top: -8px;
+  width: 40px;
+  height: 40px;
+  will-change: transform;
+}
+/* entrada das seções */
+.js .rv {
+  opacity: 0;
+  transform: translateY(38px) scale(0.97);
+}
+.js .rv.in-v {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--d, 0s),
+    transform 0.9s var(--d, 0s) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== Topo e botões ===== */
+.hero {
+  text-align: center;
+  padding-top: 20px;
+  background: radial-gradient(90% 60% at 50% 30%, #1259a8, #051430);
+}
+.stage {
+  position: relative;
+  width: min(100%, 860px);
+  margin-inline: auto;
+}
+.stage img {
+  height: auto;
+}
+.stage .logo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 44%;
+  margin: 0 auto -17%;
+}
+.stage .arena {
+  display: block;
+  width: 100%;
+  -webkit-mask: linear-gradient(#0000, #000 28%, #000 70%, #0000);
+  mask: linear-gradient(#0000, #000 28%, #000 70%, #0000);
+}
+@media (min-width: 861px) {
+  .stage .arena {
+    -webkit-mask: radial-gradient(closest-side, #000 62%, #0000);
+    mask: radial-gradient(closest-side, #000 62%, #0000);
+  }
+  .stage .logo {
+    width: 36%;
+    margin-bottom: -13%;
+  }
+}
+.hero h1 {
+  font-size: clamp(32px, 7vw, 52px);
+  color: #fff;
+  margin-top: -10px;
+  position: relative;
+}
+.hero h1 {
+  background: linear-gradient(#fff 35%, #a9c3d8 60%, #e8f4fb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 4px;
+}
+.hero p {
+  margin-top: 8px;
+}
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  padding-block: 24px 48px;
+}
+.doors a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--ice);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  transition: background 0.15s;
+}
+.doors a:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--bg);
+}
+.doors .w {
+  background: var(--blue);
+}
+.doors a:hover {
+  background: #fff;
+}
+.doors svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.doors b {
+  display: block;
+  font-size: 22px;
+}
+.doors span span {
+  font-weight: 600;
+}
+.doors .ar {
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  transition: transform 0.15s;
+}
+.doors a:hover .ar {
+  transform: translateX(5px);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero > * {
+  position: relative;
+}
+.js .stage .logo {
+  visibility: hidden;
+}
+.home .stage .logo {
+  visibility: visible;
+  animation: float 6s ease-in-out infinite;
+}
+.stage .arena {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+.wave {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 44%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border: 3px solid #3fd0f5;
+  border-radius: 50%;
+  opacity: 0;
+  animation: wave 5s 1.6s ease-out infinite;
+}
+.wave + .wave {
+  animation-delay: 4.1s;
+}
+@keyframes wave {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+.js .hd {
+  opacity: 0;
+  transform: translateY(34px);
+}
+.js .stage.hd {
+  opacity: 1;
+  transform: none;
+}
+.js .stage .arena {
+  opacity: 0;
+}
+.go .stage .arena {
+  opacity: 1;
+  transition: opacity 1.2s 0.2s;
+}
+.go .hd {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s var(--d, 0s),
+    transform 1s var(--d, 0s) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero h1 {
+  background-size: 100% 100%;
+}
+.doors a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 0.15s,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.doors a::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 28%;
+  background: linear-gradient(90deg, #fff0, #ffffffb3, #fff0);
+  transform: skewX(-20deg);
+  animation: shine 4.5s 2.6s ease-in-out infinite;
+}
+.doors a + a::after {
+  animation-delay: 3.1s;
+}
+@keyframes shine {
+  0% {
+    transform: translateX(0) skewX(-20deg);
+  }
+  35%,
+  100% {
+    transform: translateX(620%) skewX(-20deg);
+  }
+}
+.doors a:hover {
+  transform: translateY(-4px);
+}
+.doors a:active {
+  transform: scale(0.97);
+}
+.doors .ar {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge {
+  50% {
+    transform: translateX(6px);
+  }
+}
+@media (min-width: 861px) {
+  .wave {
+    width: 36%;
+  }
+}
+
+/* ===== Torneio ===== */
+.ev {
+  background: var(--deep);
+}
+.ev .pan {
+  height: clamp(150px, 30vw, 300px);
+  background: url(beys.jpg) center/cover;
+  -webkit-mask: linear-gradient(#000 60%, #0000);
+  mask: linear-gradient(#000 60%, #0000);
+}
+.ev .in {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px 40px;
+  align-items: end;
+  padding-block: 12px 44px;
+}
+.date {
+  font-size: clamp(26px, 5vw, 34px);
+  color: #fff;
+  margin-bottom: 10px;
+}
+#days {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 14px;
+  background: var(--ice);
+  color: var(--bg);
+  font-weight: 600;
+}
+#days:empty {
+  display: none;
+}
+.ev a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  color: #fff;
+}
+.ev {
+  overflow: hidden;
+}
+.ev .pan {
+  will-change: transform;
+  animation: pan 9s ease-in-out infinite alternate;
+}
+@keyframes pan {
+  from {
+    transform: scale(1.04) translateX(-1.5%);
+  }
+  to {
+    transform: scale(1.12) translateX(1.5%);
+  }
+}
+#days {
+  animation: beat 1.6s ease-in-out infinite;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes beat {
+  50% {
+    box-shadow: 0 0 0 7px #e3f2fa33;
+  }
+}
+
+/* ===== Vídeos e rodapé ===== */
+.vid {
+  padding-block: 48px;
+}
+.vid ul {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.vid a {
+  display: block;
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+}
+.pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/5;
+  background: url(arena.jpg) no-repeat;
+  background-size: auto 215%;
+  margin-bottom: 10px;
+}
+.pic svg {
+  width: 56px;
+  height: 56px;
+  padding: 15px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 50%;
+  fill: currentColor;
+  transition: transform 0.15s;
+}
+.vid a:hover svg {
+  transform: scale(1.12);
+}
+@media (max-width: 560px) {
+  .vid ul {
+    grid-template-columns: 1fr;
+  }
+  .vid a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .pic {
+    width: 112px;
+    flex: none;
+    aspect-ratio: 1;
+    margin: 0;
+  }
+}
+footer {
+  border-top: 1px solid var(--deep);
+  padding-block: 22px;
+  font-size: 15px;
+}
+.pic {
+  overflow: hidden;
+}
+.pic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  animation: drift 8s ease-in-out infinite alternate;
+}
+.vid li:nth-child(2) .pic::before {
+  animation-delay: -3s;
+}
+.vid li:nth-child(3) .pic::before {
+  animation-delay: -6s;
+}
+.pic::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: ping 2.2s ease-out infinite;
+}
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.pic svg {
+  position: relative;
+  z-index: 1;
+}
+.vid a {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vid a:hover {
+  transform: translateY(-6px);
+}
+.vid a:active {
+  transform: scale(0.97);
+}
+
+/* ===== Galeria de beys ===== */
+.beys {
+  background: var(--deep);
+  padding-block: 44px;
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding: 26px max(16px, calc(50vw - 480px)) 18px;
+}
+.row::-webkit-scrollbar {
+  display: none;
+}
+.row img {
+  flex: none;
+  width: clamp(150px, 40vw, 210px);
+  height: auto;
+  scroll-snap-align: center;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 7px var(--blue);
+  animation: float 6s ease-in-out infinite;
+}
+.row img:nth-child(3n + 2) {
+  animation-delay: -2s;
+}
+.row img:nth-child(3n) {
+  animation-delay: -4s;
+}
+.row:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+/* ===== Melhores decks ===== */
+.deck {
+  padding-block: 48px;
+  overflow: hidden;
+}
+.deck .set {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.deck article {
+  background: var(--deep);
+  padding: 24px 20px;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.deck .top {
+  background: var(--blue);
+  color: var(--bg);
+}
+.deck h3 {
+  margin: 0 0 18px;
+  font:
+    400 23px/1.1 "Russo One",
+    Impact,
+    sans-serif;
+  color: #fff;
+}
+.deck .top h3 {
+  color: var(--bg);
+}
+.deck ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.deck li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.deck img {
+  flex: none;
+  width: 96px;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--bg);
+  animation: turnslow 40s linear infinite;
+}
+.deck li:nth-child(2) img {
+  animation-direction: reverse;
+}
+@keyframes turnslow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.deck b {
+  display: block;
+  font:
+    400 19px/1.15 "Russo One",
+    Impact,
+    sans-serif;
+}
