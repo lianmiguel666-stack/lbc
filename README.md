@@ -6,13 +6,16 @@ https://lianmiguel666-stack.github.io/lbc/
 
 ![Banner da LBC na Color Geek 9](banner/banner-lbc-color-geek-9.png)
 
-Página de links da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.instagram.com/lbcofc/), aviso do torneio na Color Geek 9 (17 e 18 de abril de 2027), vídeos e os melhores decks de outubro.
+Site da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.instagram.com/lbcofc/), aviso do torneio na Color Geek 9 (17 e 18 de abril de 2027), vídeos e os melhores decks de outubro.
 
 **Site programado apenas com HTML, CSS e JavaScript.** Não precisa de instalação nem build. Para ver, abra `index.html` no navegador.
 
 ## Arquivos
 
-- `index.html`: estrutura e textos do site (HTML)
+- `index.html`: página inicial
+- `videos.html`: vídeos do Instagram
+- `torneio.html`: data, local e banner da Color Geek 9
+- `decks.html`: melhores decks de outubro
 - `style.css`: cores, layout e animações (CSS)
 - `script.js`: entrada com o logo, contagem de dias e efeitos da rolagem (JavaScript)
 - `logo.webp`, `arena.jpg`, `beys.jpg`: imagens do site
@@ -30,6 +33,6 @@ O link acima passa a funcionar depois destes passos, feitos uma única vez:
 
 ## O que trocar
 
-- **Links:** procure por `chat.whatsapp.com` e `instagram.com` em `index.html`.
-- **Data do torneio:** altere o texto na seção `torneio` de `index.html` e a data `Date.UTC(2027, 3, 17)` em `script.js`. O mês começa em 0, então 3 é abril.
+- **Links:** procure por `chat.whatsapp.com` e `instagram.com` nas quatro páginas.
+- **Data do torneio:** altere o texto em `torneio.html` e a data `Date.UTC(2027, 3, 17)` em `script.js`. O mês começa em 0, então 3 é abril.
 - **Cores:** ficam em `:root`, no começo de `style.css`.

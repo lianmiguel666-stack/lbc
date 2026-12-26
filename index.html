@@ -6,164 +6,178 @@
     <title>LBC Liga de Beyblade Curitibana</title>
     <meta
       name="description"
-      content="Página de links da LBC, Liga de Beyblade Curitibana. Leva ao Instagram e ao grupo do WhatsApp, avisa que o torneio será na Color Geek 9 em abril de 2027 e reúne três vídeos e os melhores decks de outubro. Abre com o logo da LBC girando devagar. Visual azul-marinho e ciano. Link na bio, linktree."
+      content="Liga de Beyblade Curitibana: grupo do WhatsApp, Instagram, vídeos, torneio na Color Geek 9 e os melhores decks."
     />
+    <link rel="icon" href="logo.webp" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Russo+One&family=Saira:wght@400;600&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        sessionStorage.lbc && document.documentElement.classList.add("visto");
+      } catch {}
+    </script>
     <script src="script.js" defer></script>
   </head>
   <body>
     <div id="load" role="status" aria-label="Carregando">
       <img src="logo.webp" alt="" width="560" height="560" />
     </div>
-    <div id="bar" aria-hidden="true"><i></i><img src="logo.webp" alt="" /></div>
-
-    <header class="hero">
-      <div class="stage hd">
-        <span class="wave"></span><span class="wave"></span
-        ><img
-          class="logo"
-          src="logo.webp"
-          alt="Logo da LBC: capivara azul dentro de um redemoinho"
-          width="560"
-          height="560"
-        /><img class="arena" src="arena.jpg" alt="Beyblades girando em uma arena" width="1080" height="530" />
+    <a class="strip" href="torneio.html">Torneio na Color Geek 9 · 17 e 18 de abril de 2027</a>
+    <header class="top">
+      <a class="brand" href="index.html"><img src="logo.webp" alt="" width="560" height="560" />LBC</a
+      ><a class="pill" href="https://www.instagram.com/lbcofc/" target="_blank" rel="noopener"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
+          <circle cx="12" cy="13" r="3.5" /></svg
+        >@lbcofc</a
+      >
+    </header>
+    <nav class="tabs" aria-label="Páginas do site">
+      <div class="scroll">
+        <a href="index.html" aria-current="page">Início</a><a href="videos.html">Vídeos</a
+        ><a href="torneio.html">Torneio</a><a href="decks.html">Decks</a>
       </div>
-      <div class="in">
-        <h1 class="hd" style="--d: 0.15s">Liga de Beyblade Curitibana</h1>
-        <p class="hd" style="--d: 0.25s">Torneios de Beyblade X em Curitiba</p>
-        <nav class="doors hd" aria-label="Canais da LBC" style="text-align: left; --d: 0.35s">
+      <div id="bar" aria-hidden="true"><i></i><img src="logo.webp" alt="" /></div>
+    </nav>
+    <main>
+      <section class="hero">
+        <div class="in">
+          <div class="stage">
+            <span class="wave"></span><span class="wave"></span
+            ><img
+              class="logo"
+              src="logo.webp"
+              alt="Logo da LBC: capivara azul dentro de um redemoinho"
+              width="560"
+              height="560"
+            /><img
+              class="arena"
+              src="arena.jpg"
+              alt="Beyblades girando em uma arena"
+              width="1080"
+              height="530"
+            />
+          </div>
+          <div class="say">
+            <div class="hd">
+              <h1 class="big">
+                Liga de <span class="out">Beyblade</span> <span class="cy">Curitibana</span>
+              </h1>
+            </div>
+            <p class="hd" style="--d: 0.15s">
+              Torneios de Beyblade X em Curitiba. Entre no grupo, siga a liga e venha girar com a gente.
+            </p>
+            <div class="btns hd" style="--d: 0.25s">
+              <a
+                class="btn"
+                href="https://chat.whatsapp.com/BwvihcTUQgtEJHoBnYwvDN?s=sw&amp;p=a&amp;iam=2"
+                target="_blank"
+                rel="noopener"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z" />
+                  <path d="M8.5 10.5h7M8.5 13.5h4.5" /></svg
+                >Entrar no grupo do WhatsApp</a
+              ><a class="btn line" href="https://www.instagram.com/lbcofc/" target="_blank" rel="noopener"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
+                  <circle cx="12" cy="13" r="3.5" /></svg
+                >Seguir @lbcofc</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="feat">
+        <div class="in">
+          <div class="txt rv">
+            <h2>Assista à LBC no Instagram</h2>
+            <p>Os torneios, a arena e a galera da liga em vídeo. Toque para assistir e já siga o perfil.</p>
+            <div class="btns">
+              <a class="btn dark" href="videos.html">Ver os 3 vídeos</a
+              ><a class="btn dline" href="https://www.instagram.com/lbcofc/" target="_blank" rel="noopener"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
+                  <circle cx="12" cy="13" r="3.5" /></svg
+                >Seguir @lbcofc</a
+              >
+            </div>
+          </div>
+          <article class="reel rv">
+            <div class="frame" style="--r: 1.25">
+              <iframe
+                src="https://www.instagram.com/reel/DRXgAXEDjsm/embed/"
+                title="LBC com @opr.beyblade"
+                loading="lazy"
+                allowfullscreen
+                allow="autoplay; encrypted-media; picture-in-picture"
+              ></iframe>
+            </div>
+            <h3>LBC com @opr.beyblade</h3>
+            <p>Reel do perfil da liga.</p>
+            <a class="btn" href="https://www.instagram.com/reel/DRXgAXEDjsm/" target="_blank" rel="noopener"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
+                <circle cx="12" cy="13" r="3.5" /></svg
+              >Assistir no Instagram</a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="go2">
+        <div class="in">
+          <a class="card rv" href="torneio.html" style="--pic: url(beys.jpg)"
+            ><span><b>Torneio na Color Geek 9</b><span id="days"></span>Data, local e mapa</span></a
+          >
+          <a class="card rv" href="decks.html" style="--d: 0.12s; --pic: url(arena.jpg)"
+            ><span><b>Melhores decks de outubro</b>Os combos do pódio</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <div class="mq" aria-hidden="true">
+      <div>
+        <span>Beyblade X</span><i>✦</i><span>Torneios</span><i>✦</i><span>3 on 3</span><i>✦</i
+        ><span>Curitiba</span><i>✦</i><span>LBC</span><i>✦</i><span>Color Geek 9</span><i>✦</i>
+      </div>
+      <div>
+        <span>Beyblade X</span><i>✦</i><span>Torneios</span><i>✦</i><span>3 on 3</span><i>✦</i
+        ><span>Curitiba</span><i>✦</i><span>LBC</span><i>✦</i><span>Color Geek 9</span><i>✦</i>
+      </div>
+    </div>
+    <section class="cta">
+      <div class="in rv">
+        <h2>Bora batalhar?</h2>
+        <p>Entre no grupo e siga a liga para acompanhar os próximos torneios.</p>
+        <div class="btns">
           <a
-            class="w"
+            class="btn"
             href="https://chat.whatsapp.com/BwvihcTUQgtEJHoBnYwvDN?s=sw&amp;p=a&amp;iam=2"
             target="_blank"
             rel="noopener"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.500 19z" />
-              <path d="M8.500 10.500h7M8.500 13.500h4.500" /></svg
-            ><span><b>WhatsApp</b><span>Entrar no grupo</span></span
-            ><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg
-          ></a>
-          <a href="https://www.instagram.com/lbcofc/" target="_blank" rel="noopener"
+              <path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z" />
+              <path d="M8.5 10.5h7M8.5 13.5h4.5" /></svg
+            >Entrar no grupo do WhatsApp</a
+          ><a class="btn line" href="https://www.instagram.com/lbcofc/" target="_blank" rel="noopener"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
-              <circle cx="12" cy="13" r="3.500" /></svg
-            ><span><b>Instagram</b><span>Seguir @lbcofc</span></span
-            ><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg
-          ></a>
-        </nav>
-      </div>
-    </header>
-    <section class="ev" id="torneio">
-      <div class="pan" role="img" aria-label="Cinco beyblades com raios azuis e verdes"></div>
-      <div class="in">
-        <div class="rv">
-          <h2>O torneio será na Color Geek 9</h2>
-          <span id="days"></span>
-        </div>
-        <div class="rv" style="--d: 0.12s">
-          <p class="date">17 e 18 de abril de 2027</p>
-          <p>Sábado e domingo, no Flow Open Mall<br />Av. Comendador Franco, 6992, Uberaba, Curitiba - PR</p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&amp;query=Flow+Open+Mall+Av.+Comendador+Franco+6992+Curitiba"
-            target="_blank"
-            rel="noopener"
-            >Ver no mapa</a
+              <circle cx="12" cy="13" r="3.5" /></svg
+            >Seguir @lbcofc</a
           >
-        </div>
-      </div>
-    </section>
-    <main class="vid in" id="videos">
-      <h2 class="rv">Vídeos</h2>
-      <ul>
-        <li class="rv" style="--d: 0s">
-          <a href="https://www.instagram.com/reel/DQzlAmdERYC/" target="_blank" rel="noopener"
-            ><span class="pic" style="background-position: 3% 86%"
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg></span
-            >Assistir ao vídeo 1</a
-          >
-        </li>
-        <li class="rv" style="--d: 0.1s">
-          <a href="https://www.instagram.com/reel/DRXgAXEDjsm/" target="_blank" rel="noopener"
-            ><span class="pic" style="background-position: 46% 86%"
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg></span
-            >Assistir ao vídeo 2</a
-          >
-        </li>
-        <li class="rv" style="--d: 0.2s">
-          <a href="https://www.instagram.com/reel/DhO3t-PuG6a/" target="_blank" rel="noopener"
-            ><span class="pic" style="background-position: 81% 100%"
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg></span
-            >Assistir ao vídeo 3</a
-          >
-        </li>
-      </ul>
-    </main>
-    <section class="deck" id="deck">
-      <div class="in">
-        <h2 class="rv">Melhores decks de outubro</h2>
-        <p class="rv">Combos do pódio no torneio da LBC</p>
-        <div class="set">
-          <article class="rv top" style="--d: 0s">
-            <h3>Deck do campeão</h3>
-            <ul>
-              <li>
-                <img src="valkyrie.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Glory Valkyrie</b>Bit Kick</div>
-              </li>
-              <li>
-                <img src="shark.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Shark Scale</b>4-50, Rush</div>
-              </li>
-              <li>
-                <img src="wizard.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Wizard Rod</b>1-60, Hexa</div>
-              </li>
-            </ul>
-          </article>
-          <article class="rv" style="--d: 0.12s">
-            <h3>Deck do pódio</h3>
-            <ul>
-              <li>
-                <img src="wizard-amarelo.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Wizard Rod</b>1-60, Hexa</div>
-              </li>
-              <li>
-                <img src="shark.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Shark Scale</b>9-60, Narrow</div>
-              </li>
-              <li>
-                <img src="valkyrie.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Glory Valkyrie</b>Bit Kick</div>
-              </li>
-            </ul>
-          </article>
-          <article class="rv" style="--d: 0.24s">
-            <h3>Deck do pódio</h3>
-            <ul>
-              <li>
-                <img src="clock.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Clock Mirage</b>7-55, Under Needle</div>
-              </li>
-              <li>
-                <img src="tyranno.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Tyranno Beat</b>7-60, Low Rush</div>
-              </li>
-              <li>
-                <img src="wolf.webp" alt="" width="260" height="260" loading="lazy" />
-                <div><b>Silver Wolf</b>1-60, Free Ball</div>
-              </li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
     <footer>
       <div class="in">
-        LBC, Liga de Beyblade Curitibana. Curitiba, PR
+        <b>LBC</b>
+        <nav aria-label="Rodapé">
+          <a href="index.html">Início</a><a href="videos.html">Vídeos</a><a href="torneio.html">Torneio</a
+          ><a href="decks.html">Decks</a>
+        </nav>
+        <p>Liga de Beyblade Curitibana. Curitiba, PR</p>
       </div>
     </footer>
   </body>

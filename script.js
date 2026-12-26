@@ -1,9 +1,13 @@
 // ===== Entrada: o logo gira e desliza até o topo =====
-{
+// (só na primeira página aberta em cada visita)
+document.documentElement.classList.add("js");
+if (!document.getElementById("load") || document.documentElement.classList.contains("visto")) {
+  document.getElementById("load")?.remove();
+  document.documentElement.classList.add("go", "home");
+} else {
   const l = document.getElementById("load"),
     g = l.firstElementChild,
     h = document.documentElement;
-  h.classList.add("js");
   let ready = 0,
     done = 0;
   // o logo termina a volta e desliza até o lugar dele no topo da página
@@ -47,12 +51,17 @@
   });
 }
 
+try {
+  sessionStorage.lbc = 1;
+} catch {}
+
 // ===== Contagem de dias até o torneio =====
 {
   const n = new Date(),
     d = Math.round((Date.UTC(2027, 3, 17) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5),
     e = document.getElementById("days");
-  e.textContent = d > 1 ? `Faltam ${d} dias` : d === 1 ? "É amanhã" : d === 0 || d === -1 ? "É hoje" : "";
+  if (e)
+    e.textContent = d > 1 ? `Faltam ${d} dias` : d === 1 ? "É amanhã" : d === 0 || d === -1 ? "É hoje" : "";
 }
 
 // ===== Animações da página =====
@@ -69,7 +78,7 @@
           if (!x.isIntersecting) return;
           seen.unobserve(x.target);
           x.target.classList.add("in-v");
-          if (x.target.contains(days)) count();
+          if (days && x.target.contains(days)) count();
         }),
       { rootMargin: "0px 0px -8% 0px" },
     );
@@ -110,3 +119,18 @@
   addEventListener("resize", move);
   move();
 }
+
+// ===== Altura certa para os vídeos do Instagram =====
+addEventListener("message", (m) => {
+  if (m.origin !== "https://www.instagram.com") return;
+  let d = m.data;
+  try {
+    if (typeof d === "string") d = JSON.parse(d);
+  } catch {
+    return;
+  }
+  const height = Number(d?.details?.height);
+  if (d?.type !== "MEASURE" || !(height > 200 && height < 2000)) return;
+  for (const f of document.querySelectorAll(".frame iframe"))
+    if (f.contentWindow === m.source) f.style.height = height + "px";
+});
