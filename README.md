@@ -1,5 +1,11 @@
 # LBC, Liga de Beyblade Curitibana
 
+## [Acessar o site](https://lianmiguel666-stack.github.io/LBB-Brazilian-Beyblade-League-/)
+
+https://lianmiguel666-stack.github.io/LBB-Brazilian-Beyblade-League-/
+
+![Banner da LBC na Color Geek 9](banner/banner-lbc-color-geek-9.png)
+
 Página de links da LBC: grupo do WhatsApp, Instagram [@lbcofc](https://www.instagram.com/lbcofc/), aviso do torneio na Color Geek 9 (17 e 18 de abril de 2027), vídeos e o deck campeão de outubro.
 
 Feita em HTML, CSS e JavaScript puros, sem instalação nem build. Para ver, abra `index.html` no navegador.
@@ -13,6 +19,8 @@ Feita em HTML, CSS e JavaScript puros, sem instalação nem build. Para ver, abr
 - `banner/banner.html`: versão editável do banner (1920×1080)
 
 ## Publicar no GitHub Pages
+
+O link acima passa a funcionar depois destes passos, feitos uma única vez:
 
 1. Abra **Settings > Pages** no repositório.
 2. Em **Source**, escolha **Deploy from a branch**.
