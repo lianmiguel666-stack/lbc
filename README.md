@@ -1,8 +1,8 @@
 # LBC, Liga de Beyblade Curitibana
 
-## [Acessar o site](https://lianmiguel666-stack.github.io/LBB-Brazilian-Beyblade-League-/)
+## [Acessar o site](https://lianmiguel666-stack.github.io/lbc/)
 
-https://lianmiguel666-stack.github.io/LBB-Brazilian-Beyblade-League-/
+https://lianmiguel666-stack.github.io/lbc/
 
 ![Banner da LBC na Color Geek 9](banner/banner-lbc-color-geek-9.png)
 
