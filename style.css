@@ -1,10 +1,11 @@
 /* ===== Cores e base ===== */
 :root {
   color-scheme: dark;
-  --bg: #051430;
-  --blue: #3fd0f5;
-  --deep: #0d3b7a;
-  --ice: #e3f2fa;
+  --bg: #07090d;
+  --blue: #f1f4f7;
+  --az: #1f9bff;
+  --deep: #171b21;
+  --ice: #eef1f4;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 @view-transition {
@@ -87,7 +88,7 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, #1565b8, #0b2f66 36%, #051430 74%);
+  background: radial-gradient(circle, #2c333c, #14181e 36%, #07090d 74%);
   animation: out 0.6s 7s forwards;
 }
 #load img {
@@ -96,7 +97,7 @@ section {
   width: min(64vw, 46vh, 340px);
   height: auto;
   border-radius: 50%;
-  box-shadow: 0 0 70px #3fd0f566;
+  box-shadow: 0 0 70px #ffffff40;
   animation:
     turn 3.4s ease-in-out infinite,
     out 0.6s 7s forwards;
@@ -195,14 +196,14 @@ section {
     color 0.2s;
 }
 .tabs a:hover {
-  background: #b9e6f7;
+  background: #cfe8ff;
 }
 .tabs a[aria-current] {
   background: var(--bg);
   color: #fff;
 }
 .tabs a:focus-visible {
-  outline-color: #1b78e6;
+  outline-color: #1f9bff;
   outline-offset: -5px;
 }
 @media (min-width: 700px) {
@@ -220,7 +221,7 @@ section {
 #bar i {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #1b78e6, #3fd0f5);
+  background: linear-gradient(90deg, #1f9bff, #f1f4f7);
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
@@ -323,7 +324,7 @@ section {
 }
 .phead {
   padding-block: clamp(44px, 8vw, 80px);
-  background: radial-gradient(90% 140% at 85% 10%, #1565b8, #0b2f66 45%, #051430);
+  background: radial-gradient(90% 140% at 85% 10%, #2c333c, #14181e 45%, #07090d);
 }
 .phead p {
   margin-top: 20px;
@@ -335,7 +336,7 @@ section {
 .hero {
   padding-block: 22px 56px;
   overflow: hidden;
-  background: radial-gradient(90% 60% at 50% 25%, #1259a8, #051430);
+  background: radial-gradient(90% 60% at 50% 25%, #272d36, #07090d);
 }
 .stage {
   position: relative;
@@ -552,7 +553,7 @@ section {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(#05143000 20%, #051430 82%);
+  background: linear-gradient(#07090d00 20%, #07090d 82%);
 }
 .card:hover::before {
   transform: scale(1.08);
@@ -691,7 +692,7 @@ section {
 }
 .mq i {
   font-style: normal;
-  color: #1b78e6;
+  color: #1f9bff;
 }
 @keyframes mq {
   to {
@@ -700,7 +701,7 @@ section {
 }
 .cta {
   text-align: center;
-  background: radial-gradient(70% 120% at 50% 100%, #1565b8, #0b2f66 45%, #051430);
+  background: radial-gradient(70% 120% at 50% 100%, #2c333c, #14181e 45%, #07090d);
 }
 .cta h2 {
   font-size: clamp(42px, 11vw, 88px);
@@ -777,7 +778,109 @@ footer nav a {
     font-size: 16px;
   }
 }
-.card[href="decks.html"]::before {
-  background-position: 50% 100%;
-  background-size: auto 128%;
+
+/* ===== Metal preto e prata, com azul nos detalhes ===== */
+body {
+  background: #0a0c10;
+}
+.hero,
+.phead,
+.cta {
+  background: #07090d url(metal-preto.webp) 50% 0 / cover;
+}
+.strip {
+  background: var(--az);
+  color: #000;
+}
+.top {
+  background: #000;
+}
+.tabs {
+  background: #07090d;
+}
+.tabs a {
+  border-color: #59626e;
+  color: #fff;
+}
+.tabs a:hover {
+  background: #fff;
+  color: #07090d;
+}
+.tabs a[aria-current] {
+  border-color: #fff;
+  background: #fff;
+  color: #07090d;
+}
+#bar i {
+  background: linear-gradient(90deg, #fff, var(--az));
+}
+.big,
+.cta h2 {
+  text-shadow:
+    0 3px 0 #000,
+    0 6px 0 var(--az);
+}
+.big .out {
+  text-shadow: none;
+}
+.big .cy {
+  color: #fff;
+}
+.btn:hover {
+  background: var(--az);
+  border-color: var(--az);
+  color: #000;
+}
+.btn.line:hover,
+.btn.dark:hover,
+.btn.dline:hover,
+.feat .reel .btn:hover {
+  background: var(--az);
+  border-color: var(--az);
+  color: #000;
+}
+.feat,
+.when {
+  background: #eef1f4 url(metal-prata.webp) 50% 0 / cover;
+  border-block: 5px solid var(--az);
+}
+.deck article {
+  border: 1px solid #323a45;
+}
+.deck .top {
+  background: #eef1f4 url(metal-prata.webp) 50% 0 / cover;
+  border: 0;
+  box-shadow: 0 0 0 4px var(--az);
+}
+.card {
+  border-color: #59626e;
+  transition: border-color 0.25s;
+}
+.card:hover {
+  border-color: var(--az);
+}
+.reels .frame,
+.poster img {
+  box-shadow: 0 0 0 4px var(--az);
+}
+.wave {
+  border-color: var(--az);
+}
+#load img {
+  box-shadow: 0 0 70px #1f9bff59;
+}
+.stage .arena {
+  width: 108%;
+  max-width: none;
+  margin-left: -4%;
+  -webkit-mask: none;
+  mask: none;
+}
+.stage .logo {
+  margin-bottom: -9%;
+}
+@media (min-width: 900px) {
+  .stage .logo {
+    margin-bottom: -8%;
+  }
 }
